@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BMI측정기</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    background:#fff799;
+    font-family:"맑은 고딕";
+}
+
+header{
+    background:#4CAF50;
+    color:white;
+    text-align:center;
+    padding:25px;
+    font-size:40px;
+    font-weight:bold;
+    letter-spacing:3px;
+}
+
+.container{
+
+    width:500px;
+    margin:40px auto;
+
+    background:white;
+
+    border-radius:20px;
+
+    box-shadow:0px 0px 20px gray;
+
+    padding:30px;
+
+    text-align:center;
+
+}
+
+h2{
+    color:#2E7D32;
+}
+
+input{
+
+    width:80%;
+    padding:12px;
+    margin:10px;
+    font-size:20px;
+
+    border-radius:10px;
+
+    border:2px solid green;
+
+}
+
+button{
+
+    background:#4CAF50;
+
+    color:white;
+
+    border:none;
+
+    padding:15px 40px;
+
+    font-size:22px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+}
+
+button:hover{
+
+    background:#2E7D32;
+
+}
+
+#result{
+
+    margin-top:25px;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    color:blue;
+
+}
+
+#advice{
+
+    margin-top:20px;
+
+    background:#F0FFF0;
+
+    border:2px solid green;
+
+    border-radius:10px;
+
+    padding:20px;
+
+    line-height:1.8;
+
+    text-align:left;
+
+    font-size:18px;
+
+}
+
+footer{
+
+    margin-top:50px;
+
+    background:#4CAF50;
+
+    color:white;
+
+    text-align:center;
+
+    padding:18px;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+BMI측정기
+</header>
+
+<div class="container">
+
+<h2>건강한 생활을 위한 BMI 계산</h2>
+
+<input type="number" id="height" placeholder="키(cm)를 입력하세요">
+
+<br>
+
+<input type="number" id="weight" placeholder="몸무게(kg)를 입력하세요">
+
+<br><br>
+
+<button onclick="bmi()">BMI 계산하기</button>
+
+<div id="result"></div>
+
+<div id="advice"></div>
+
+</div>
+
+<footer>
+김 경 민
+</footer>
+
+<script>
+
+function bmi(){
+
+let h=document.getElementById("height").value;
+let w=document.getElementById("weight").value;
+
+if(h=="" || w==""){
+alert("키와 몸무게를 모두 입력하세요.");
+return;
+}
+
+let meter=h/100;
+
+let bmi=(w/(meter*meter)).toFixed(1);
+
+let state="";
+let doctor="";
+
+if(bmi<18.5){
+
+state="저체중";
+
+doctor="의사 조언 : 현재 체중이 정상보다 낮습니다. 규칙적으로 하루 세 끼를 먹고 단백질과 탄수화물을 균형 있게 섭취하세요. 충분한 수면과 가벼운 근력운동을 함께 실천하면 건강하게 체중을 늘릴 수 있습니다. 몸무게가 계속 감소하거나 피로감이 심하면 병원을 방문하여 건강검진을 받아보는 것이 좋습니다.";
+
+}
+
+else if(bmi<23){
+
+state="정상";
+
+doctor="의사 조언 : 현재 체중은 정상 범위입니다. 지금의 식습관과 운동습관을 꾸준히 유지하세요. 하루 30분 이상 걷기나 가벼운 운동을 하고, 물을 충분히 마시며 채소와 과일을 자주 섭취하면 건강을 오래 유지할 수 있습니다. 정기적인 건강검진도 잊지 마세요.";
+
+}
+
+else if(bmi<25){
+
+state="과체중";
+
+doctor="의사 조언 : 현재 체중이 다소 증가한 상태입니다. 하루 30분 이상 빠르게 걷기나 자전거 타기를 실천하고, 야식과 단 음료를 줄이는 것이 좋습니다. 식사량을 조금씩 조절하고 채소를 충분히 섭취하세요. 꾸준한 운동과 식습관 개선을 지속하면 정상 체중으로 회복하는 데 큰 도움이 됩니다.";
+
+}
+
+else{
+
+state="비만";
+
+doctor="의사 조언 : 현재 BMI가 높은 상태입니다. 체중 감량을 위해 하루 40분 이상 유산소 운동과 근력운동을 병행하세요. 기름진 음식, 탄산음료, 과자를 줄이고 저염식과 고단백 식사를 실천하는 것이 좋습니다. 혈압과 혈당을 정기적으로 확인하고 필요하면 전문의와 상담하여 체계적인 체중관리 계획을 세우시기 바랍니다.";
+
+}
+
+document.getElementById("result").innerHTML=
+"당신의 BMI는 <b>"+bmi+"</b> 입니다.<br>판정 : <span style='color:red;'>"+state+"</span>";
+
+document.getElementById("advice").innerHTML=doctor;
+
+}
+
+</script>
+
+</body>
+</html>
